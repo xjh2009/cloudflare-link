@@ -17,6 +17,17 @@
   ],
   "versions": [
     {
+      "version": "1.0.1",
+      "pclCoreVersion": "2026.07.1",
+      "downloads": {
+        "anycpu": {
+          "packageUrl": "https://github.com/xjh2009/cloudflare-link/releases/download/v1.0.1/xjh2009.cloudflare.link-1.0.1-anycpu.pclx",
+          "sha256": "0be79493567924f5e37fdf01bac390f8be5b610a86934026be3c51f37a1b2f4d"
+        }
+      },
+      "releaseNotes": "https://github.com/xjh2009/cloudflare-link/releases/tag/v1.0.1"
+    },
+    {
       "version": "1.0.0",
       "pclCoreVersion": "2026.07.1",
       "downloads": {

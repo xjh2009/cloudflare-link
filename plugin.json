@@ -1,7 +1,7 @@
 {
   "id": "xjh2009.cloudflare.link",
   "name": "Cloudflare 联机",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Cloudflare-Plugins Contributors",
   "description": "使用 TryCloudflare 临时 TCP 隧道连接 Minecraft 局域网世界。",
   "readmeUrl": "README.md",
