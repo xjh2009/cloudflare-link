@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <OutputType>Library</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PCL.CloudflareLinkPlugin</AssemblyName>
+    <RootNamespace>CloudflareLink.Plugin</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <NoWarn>$(NoWarn);CS8600;CS8601;CS8602;CS8604;CS8618;CS8622;CS8625</NoWarn>
+    <PluginVersion Condition="'$(PluginVersion)' == ''">1.0.0.0</PluginVersion>
+    <PclCoreVersion Condition="'$(PclCoreVersion)' == ''">2026.07.1</PclCoreVersion>
+    <PclHostRoot Condition="'$(PclHostRoot)' == ''">$(MSBuildThisFileDirectory)..\..\..\PCL2-Nex</PclHostRoot>
+    <AssemblyVersion>$(PluginVersion)</AssemblyVersion>
+    <FileVersion>$(PluginVersion)</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(PclHostRoot)\PCL.Core\PCL.Core.csproj" Private="false" />
+    <ProjectReference Include="$(PclHostRoot)\Plain Craft Launcher 2\Plain Craft Launcher 2.csproj" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\plugin.json" Link="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="PublishPlugin" DependsOnTargets="Build">
+    <PropertyGroup>
+      <PluginPackageDir>$(MSBuildProjectDirectory)\..\..\artifacts\xjh2009.cloudflare.link\</PluginPackageDir>
+      <PluginLibDir>$(PluginPackageDir)lib\</PluginLibDir>
+      <PluginMixinDir>$(PluginPackageDir)mixins\</PluginMixinDir>
+    </PropertyGroup>
+    <RemoveDir Directories="$(PluginPackageDir)" />
+    <MakeDir Directories="$(PluginLibDir);$(PluginMixinDir)" />
+    <ItemGroup>
+      <PluginPackageFiles Include="$(TargetDir)$(TargetFileName)" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PluginPackageFiles)" DestinationFolder="$(PluginLibDir)" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\..\plugin.json" DestinationFolder="$(PluginPackageDir)" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\..\README.md" DestinationFolder="$(PluginPackageDir)" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\..\LICENSE" DestinationFolder="$(PluginPackageDir)" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\..\mixins\xjh2009.cloudflare.link.mixins.json" DestinationFolder="$(PluginMixinDir)" />
+  </Target>
+</Project>
+

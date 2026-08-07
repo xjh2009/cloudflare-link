@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "CloudflareLink.Plugin.Mixins",
+  "mixins": [
+    "PageToolsLeftMixin"
+  ],
+  "priority": 1000,
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

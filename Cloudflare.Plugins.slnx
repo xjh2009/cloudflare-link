@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+    <Platform Name="AnyCPU" />
+  </Configurations>
+  <Project Path="src/CloudflareLink.Plugin/CloudflareLink.Plugin.csproj" Type="C#" />
+  <Project Path="tests/CloudflareLink.Smoke/CloudflareLink.Smoke.csproj" Type="C#" />
+</Solution>
+

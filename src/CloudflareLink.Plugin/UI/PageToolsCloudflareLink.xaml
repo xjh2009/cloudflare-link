@@ -1,0 +1,158 @@
+<local:MyPageRight x:Class="CloudflareLink.Plugin.UI.PageToolsCloudflareLink"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:local="clr-namespace:PCL"
+                   xmlns:svgIcon="clr-namespace:PCL.Core.UI.Controls.SvgIcon;assembly=PCL.Core"
+                   PanScroll="{Binding ElementName=PanBack}">
+    <local:MyScrollViewer x:Name="PanBack"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="PanMain" Margin="15,10">
+            <DockPanel Margin="20,7,20,8" LastChildFill="True">
+                <svgIcon:SvgIcon x:Name="IconSessionStatus"
+                                 Width="15"
+                                 Height="15"
+                                 Margin="0,1,10,0"
+                                 VerticalAlignment="Top"
+                                 Icon="lucide/circle-dot"
+                                 IconBrush="{DynamicResource ColorBrushGray1}" />
+                <TextBlock x:Name="LabSessionStatus"
+                           FontSize="13"
+                           LineHeight="20"
+                           Opacity="0.72"
+                           Text="尚未建立联机连接。"
+                           TextWrapping="Wrap" />
+            </DockPanel>
+
+            <StackPanel x:Name="PanSelect">
+                <local:MyCard x:Name="CardJoin" Title="加入联机" Margin="10">
+                    <StackPanel Margin="10,30,10,10">
+                        <TextBlock Margin="10,10,10,-2"
+                                   FontSize="14"
+                                   LineHeight="23"
+                                   TextWrapping="Wrap"
+                                   Text="输入房主分享的联机码。插件会在本机创建入口，并自动广播到 Minecraft 局域网服务器列表。" />
+                        <DockPanel Margin="10" Height="28">
+                            <local:MyButton x:Name="BtnJoin"
+                                            DockPanel.Dock="Right"
+                                            Width="58"
+                                            Margin="10,0,0,0"
+                                            Text="加入"
+                                            ColorType="Highlight" />
+                            <local:MyButton x:Name="BtnPasteCode"
+                                            DockPanel.Dock="Right"
+                                            Width="58"
+                                            Margin="10,0,0,0"
+                                            Text="粘贴" />
+                            <local:MyButton x:Name="BtnClearCode"
+                                            DockPanel.Dock="Right"
+                                            Width="58"
+                                            Margin="10,0,0,0"
+                                            Text="清空" />
+                            <local:MyTextBox x:Name="TextGuestCode"
+                                             Height="28"
+                                             HintText="xxx.trycloudflare.com 中的 xxx"
+                                             MaxLength="128" />
+                        </DockPanel>
+                    </StackPanel>
+                </local:MyCard>
+
+                <local:MyCard x:Name="CardCreate" Title="创建联机" Margin="10" CanSwap="True">
+                    <StackPanel Margin="10,30,10,10">
+                        <TextBlock Margin="10,10,10,0"
+                                   FontSize="14"
+                                   LineHeight="23"
+                                   TextWrapping="Wrap"
+                                   Text="先在 Minecraft 中对局域网开放世界，再选择检测到的世界。首次使用时会自动下载并校验 cloudflared。" />
+                        <DockPanel Margin="10" Height="28">
+                            <local:MyButton x:Name="BtnCreate"
+                                            DockPanel.Dock="Right"
+                                            Width="58"
+                                            Margin="10,0,0,0"
+                                            Text="创建"
+                                            ColorType="Highlight" />
+                            <local:MyButton x:Name="BtnRefreshWorlds"
+                                            DockPanel.Dock="Right"
+                                            Width="58"
+                                            Margin="10,0,0,0"
+                                            Text="刷新" />
+                            <local:MyButton x:Name="BtnManualPort"
+                                            DockPanel.Dock="Right"
+                                            Width="82"
+                                            Margin="10,0,0,0"
+                                            Text="手动输入" />
+                            <local:MyComboBox x:Name="ComboWorldList"
+                                              Height="28"
+                                              DropDownWidthSync="False" />
+                        </DockPanel>
+                    </StackPanel>
+                </local:MyCard>
+
+                <local:MyHint Margin="10"
+                              Theme="Yellow"
+                              Text="TryCloudflare 是临时实验服务，没有可用性保证；房主断开后联机码会立即失效，所有跨网流量将经过 Cloudflare。" />
+            </StackPanel>
+
+            <StackPanel x:Name="PanActive" Visibility="Collapsed">
+                <local:MyCard x:Name="CardActive" Title="联机信息" Margin="10">
+                    <Grid Margin="20,38,20,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                            <RowDefinition Height="30" />
+                            <RowDefinition Height="30" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <svgIcon:SvgIcon Grid.Row="0" Width="16" Height="16" Margin="2,0,12,0"
+                                             VerticalAlignment="Center"
+                                             Icon="lucide/user"
+                                             IconBrush="{DynamicResource ColorBrushGray1}" />
+                        <TextBlock x:Name="LabActiveRole" Grid.Row="0" Grid.Column="1"
+                                   VerticalAlignment="Center" FontWeight="Bold" />
+
+                        <svgIcon:SvgIcon Grid.Row="1" Width="16" Height="16" Margin="2,0,12,0"
+                                             VerticalAlignment="Center"
+                                             Icon="lucide/link-2"
+                                             IconBrush="{DynamicResource ColorBrushGray1}" />
+                        <TextBlock x:Name="LabActiveEndpoint" Grid.Row="1" Grid.Column="1"
+                                   VerticalAlignment="Center" FontWeight="Bold"
+                                   TextTrimming="CharacterEllipsis" />
+
+                        <svgIcon:SvgIcon Grid.Row="2" Width="16" Height="16" Margin="2,0,12,0"
+                                             VerticalAlignment="Center"
+                                             Icon="lucide/server"
+                                             IconBrush="{DynamicResource ColorBrushGray1}" />
+                        <TextBlock x:Name="LabActiveMinecraft" Grid.Row="2" Grid.Column="1"
+                                   VerticalAlignment="Center" />
+
+                        <svgIcon:SvgIcon Grid.Row="3" Width="16" Height="16" Margin="2,3,12,0"
+                                             VerticalAlignment="Top"
+                                             Icon="lucide/info"
+                                             IconBrush="{DynamicResource ColorBrushGray1}" />
+                        <TextBlock x:Name="LabActiveState" Grid.Row="3" Grid.Column="1"
+                                   Margin="0,3,0,0" TextWrapping="Wrap" Opacity="0.75" />
+                    </Grid>
+                </local:MyCard>
+
+                <local:MyCard Title="操作" Margin="10">
+                    <StackPanel Margin="10,35,10,10">
+                        <local:MyIconTextButton x:Name="BtnActiveCopy"
+                                                Margin="-2,1"
+                                                HorizontalAlignment="Left"
+                                                Text="复制联机信息"
+                                                SvgIcon="lucide/copy" />
+                        <local:MyIconTextButton x:Name="BtnActiveStop"
+                                                Margin="-2,1"
+                                                HorizontalAlignment="Left"
+                                                Text="退出联机"
+                                                SvgIcon="lucide/power" />
+                    </StackPanel>
+                </local:MyCard>
+            </StackPanel>
+        </StackPanel>
+    </local:MyScrollViewer>
+</local:MyPageRight>
