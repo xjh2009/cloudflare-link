@@ -15,5 +15,17 @@
     "multiplayer",
     "cloudflare"
   ],
-  "versions": []
+  "versions": [
+    {
+      "version": "1.0.0",
+      "pclCoreVersion": "2026.07.1",
+      "downloads": {
+        "anycpu": {
+          "packageUrl": "https://github.com/xjh2009/cloudflare-link/releases/download/v1.0.0/xjh2009.cloudflare.link-1.0.0-anycpu.pclx",
+          "sha256": "830289224b62ac92c8626552581be403f4ce4e2848fdb604674ca41de1436121"
+        }
+      },
+      "releaseNotes": "https://github.com/xjh2009/cloudflare-link/releases/tag/v1.0.0"
+    }
+  ]
 }
